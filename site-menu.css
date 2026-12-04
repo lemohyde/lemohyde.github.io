@@ -10,3 +10,7 @@ header .menu-trigger:focus-visible,.drawer-close:focus-visible{outline:3px solid
 @media(prefers-reduced-motion:reduce){.drawer{transition:none}}
 
 .drawer{box-sizing:border-box;max-width:none;max-height:none;border-radius:0;text-align:left;overflow-y:auto}.drawer nav{display:block;padding:0}.drawer nav a{display:block;border:0;border-bottom:1px solid #dce5de;border-radius:0;padding:16px 10px;font-size:16px;text-decoration:none}.drawer nav a[aria-current="page"]{background:#edf3ee;border-radius:6px}.drawer .drawer-close{padding:0;font:28px/1 system-ui,sans-serif}.drawer .drawer-top{color:#18251e}
+
+/* Decorative tropical line art, shared across all pages. */
+.drawer::after{content:"";display:block;position:absolute;right:18px;bottom:24px;width:clamp(100px,34%,145px);height:190px;background:url("menu-monstera.png") no-repeat right bottom / contain;opacity:.24;pointer-events:none;}
+@media(max-height:650px){.drawer::after{position:static;margin:24px 0 0 auto;height:130px;}}
