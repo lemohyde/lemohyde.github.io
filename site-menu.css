@@ -15,6 +15,6 @@ header .menu-trigger:focus-visible,.drawer-close:focus-visible{outline:3px solid
 .drawer::after{content:"";display:block;position:absolute;right:18px;bottom:24px;width:clamp(100px,34%,145px);height:190px;background:url("menu-monstera.png") no-repeat right bottom / contain;opacity:.24;pointer-events:none;}
 @media(max-height:650px){.drawer::after{position:static;margin:24px 0 0 auto;height:130px;}}
 
-/* Homepage footer botanical accent; does not affect the navigation drawer. */
-body:has(main .intro) footer{position:relative;min-height:112px;padding-right:112px;}
-body:has(main .intro) footer::after{content:"";position:absolute;right:18px;bottom:12px;width:78px;height:92px;background:url("home-plant.png") no-repeat right bottom / contain;opacity:.24;pointer-events:none;}
+
+.about-signoff{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:110px;padding-right:clamp(12px,12%,90px)}
+.about-signoff p{margin:0!important}.about-signoff img{display:block;width:90px;height:110px;object-fit:contain;opacity:.24;flex-shrink:0;pointer-events:none}
