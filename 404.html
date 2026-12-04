@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<meta name="robots" content="noindex, follow">
+<title>Page not found | Lemo Hyde</title>
+<link rel="icon" type="image/png" href="/assets/images/logo.png">
+<style>
+:root{color-scheme:only light;background:#fff;color:#18251e;font:16px/1.5 system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
+header,main,footer{width:min(100%,850px);margin-inline:auto;padding:24px}
+header{border-bottom:1px solid #e2e8e3}header a{display:inline-block}header img{display:block;width:76px;height:auto}
+main{flex:1;display:grid;align-content:center;justify-items:start;padding-block:64px}
+.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#497451}
+h1{font-size:clamp(40px,8vw,76px);letter-spacing:-.06em;line-height:1.05;margin:12px 0}p{color:#4b6653;max-width:42ch;margin:0 0 24px}
+.actions{display:flex;flex-wrap:wrap;gap:12px}.actions a,.actions button{display:inline-flex;align-items:center;min-height:48px;padding:12px 20px;border:1px solid #28683e;border-radius:8px;color:#28683e;text-decoration:none;font-weight:650}.actions .primary{background:#28683e;color:#fff}.actions a:hover,.actions button:hover{background:#edf3ee;color:#18251e}a:focus-visible,button:focus-visible{outline:3px solid #28683e;outline-offset:4px}
+footer{border-top:1px solid #dce5de;color:#4b6653;font-size:12px}
+
+button{font:inherit;cursor:pointer;background:white}dialog{width:min(92vw,420px);border:1px solid #dce5de;border-radius:16px;padding:24px;color:#18251e}dialog::backdrop{background:#18251e99}dialog h2{margin:0 0 8px}.game-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0}.game-grid button{aspect-ratio:1;border:1px solid #dce5de;border-radius:10px;background:#edf3ee;font-size:28px}.game-grid button.active{background:#28683e;color:white}.game-controls{display:flex;gap:10px}.game-controls button{padding:10px 16px;border:1px solid #28683e;border-radius:8px;color:#28683e}.game-controls button:disabled{opacity:.5;cursor:default}
+</style>
+</head>
+<body>
+<header><a href="/" aria-label="Lemo Hyde homepage"><img src="/assets/images/logo.png" alt="Lemo Hyde"></a></header>
+<main>
+<span class="eyebrow">Error 404</span>
+<h1>Page not found.</h1>
+<p>The page you’re looking for may have moved, or the address may be incorrect.</p>
+<nav class="actions" aria-label="Find your way back"><a class="primary" href="/">Return home</a><button type="button" id="play">Minigame</button></nav>
+</main>
+<footer>LEMO HYDE · Far North Queensland</footer>
+<dialog id="game" aria-labelledby="game-title">
+<h2 id="game-title">Catch the leaf 🌿</h2><p>Tap the green leaf as many times as you can in 20 seconds.</p>
+<p id="score" role="status">Score: 0 · 20 seconds</p><div class="game-grid" id="grid"></div>
+<div class="game-controls"><button id="start" type="button">Start game</button><button id="close" type="button">Close</button></div>
+</dialog>
+<script>
+(()=>{const d=document.getElementById('game'),grid=document.getElementById('grid'),status=document.getElementById('score'),start=document.getElementById('start'),play=document.getElementById('play');let timer=0,score=0,target=-1,end=0;const cells=Array.from({length:9},(_,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',`Tile ${i+1}`);b.disabled=true;grid.append(b);b.addEventListener('click',()=>{if(!timer||performance.now()>=end||i!==target)return;score++;move();update()});return b});function move(){let n;do{n=Math.floor(Math.random()*9)}while(n===target);target=n;cells.forEach((b,i)=>{b.classList.toggle('active',i===target);b.textContent=i===target?'🌿':'';b.setAttribute('aria-label',i===target?'Catch leaf':`Tile ${i+1}`)})}function update(){status.textContent=`Score: ${score} · ${Math.max(0,Math.ceil((end-performance.now())/1000))} seconds`}function stop(){clearInterval(timer);timer=0;target=-1;cells.forEach((b,i)=>{b.disabled=true;b.classList.remove('active');b.textContent='';b.setAttribute('aria-label',`Tile ${i+1}`)});start.disabled=false}start.addEventListener('click',()=>{stop();score=0;end=performance.now()+20000;start.disabled=true;cells.forEach(b=>b.disabled=false);move();update();timer=setInterval(()=>{if(performance.now()>=end){stop();status.textContent=`Time’s up! Final score: ${score}`;start.textContent='Play again';start.focus()}else update()},100)});play.addEventListener('click',()=>{if(typeof d.showModal==='function')d.showModal();else d.setAttribute('open','')});document.getElementById('close').addEventListener('click',()=>{stop();if(typeof d.close==='function')d.close();else d.removeAttribute('open');play.focus()});d.addEventListener('close',()=>{stop();play.focus()});})();
+</script>
+</body>
+</html>
