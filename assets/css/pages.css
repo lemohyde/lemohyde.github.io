@@ -1,0 +1,33 @@
+*{box-sizing:border-box}
+body{margin:0;background:white;color:#18251e;font:16px/1.5 system-ui,sans-serif}
+header,main,footer{max-width:850px;margin:auto;padding:20px 24px}
+header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e2e8e3}
+header img{width:108px;height:auto;max-height:55px;object-fit:contain}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:3px solid #28683e;outline-offset:3px}
+.back{font-weight:700;font-size:14px;color:#000}
+.hero{display:grid;grid-template-columns:1fr 32%;gap:24px;align-items:center;padding:22px 0}
+.hero img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:8px}
+small{font-size:11px;letter-spacing:.12em;color:#497451;text-transform:uppercase;font-weight:700}
+h1{font-size:clamp(44px,9vw,76px);line-height:1;letter-spacing:-.07em;margin:12px 0}
+p{color:#4b6653;margin:6px 0}
+nav{display:flex;flex-wrap:wrap;gap:8px;padding:0 0 20px}
+nav a,.stream a{border:1px solid #dce5de;border-radius:8px;padding:10px 14px;font-size:14px;font-weight:700;color:#28683e}
+section{border-top:1px solid #dce5de;padding:24px 0;scroll-margin-top:12px}
+h2{font-size:28px;letter-spacing:-.04em;color:#28683e;margin:0}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+figure{margin:0;min-width:0}
+figure a{display:block;border-radius:8px;overflow:hidden;background:#edf3ee}
+figure img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+#music figure img{aspect-ratio:1;object-fit:contain;background:#f4f7f4}
+figcaption{font-size:12px;color:#4b6653;padding:7px 0}
+.stream{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+footer{border-top:1px solid #dce5de;color:#4b6653;font-size:12px}
+dialog{border:0;background:#111;color:white;padding:16px;max-width:96vw;max-height:96vh;border-radius:8px;text-align:center}
+dialog::backdrop{background:#000c}
+dialog img{display:block;max-width:85vw;max-height:75vh;object-fit:contain;margin:auto}
+dialog button{background:white;color:black;border:0;border-radius:6px;padding:10px 16px;font:inherit;cursor:pointer}
+dialog .controls{display:flex;justify-content:space-between;gap:10px;margin-top:12px}
+dialog p{color:white}
+@media(max-width:520px){header,main,footer{padding:16px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.hero{gap:12px}header img{width:96px}}
+#boxing figure:nth-child(5) img{object-fit:cover;object-position:center center}

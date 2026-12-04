@@ -1,0 +1,10 @@
+.contact-card{max-width:680px;border:1px solid #dce5de;border-radius:8px;padding:20px;margin:24px 0}
+.contact-card h2{margin-bottom:12px}
+label{display:block;font-weight:600;margin:14px 0 6px}
+input,textarea{display:block;width:100%;border:1px solid #aebfb2;border-radius:6px;padding:12px;font:inherit;color:#18251e;background:white}
+textarea{resize:vertical;min-height:140px}
+.send{background:#28683e;color:white;border:0;border-radius:6px;padding:12px 20px;font:inherit;font-weight:700;cursor:pointer;margin-top:16px;min-height:44px}
+.business{display:flex;align-items:center;gap:9px;border:1px solid #dce5de;border-radius:8px;padding:14px 16px;font-weight:700;color:#28683e;max-width:680px;margin-bottom:24px}
+.business svg{width:20px;height:20px;color:black}
+.note{font-size:13px;margin-top:12px}
+input:focus-visible,textarea:focus-visible{outline:2px solid #28683e;outline-offset:2px}
