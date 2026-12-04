@@ -1,0 +1,29 @@
+name: Website link checks
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '0 0 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check website links
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --no-progress
+            --exclude-mail
+            --exclude 'instagram\.com'
+            --exclude 'facebook\.com'
+            --exclude 'tiktok\.com'
+            --root-dir ${{ github.workspace }}
+            './**/*.html'
+          fail: true
