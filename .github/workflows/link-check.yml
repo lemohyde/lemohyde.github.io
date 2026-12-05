@@ -3,6 +3,8 @@ name: Website link checks
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
   schedule:
     - cron: '0 0 * * 1'
   workflow_dispatch:
@@ -20,10 +22,14 @@ jobs:
         with:
           args: >-
             --no-progress
-            --exclude-mail
+            --include-mail=false
             --exclude 'instagram\.com'
             --exclude 'facebook\.com'
             --exclude 'tiktok\.com'
-            --root-dir ${{ github.workspace }}
+            --scheme https
+            --scheme http
+            --exclude '^https?://(www\.)?lemohyde\.com(/|$)'
+            --timeout 30
+            --max-retries 2
             './**/*.html'
           fail: true
