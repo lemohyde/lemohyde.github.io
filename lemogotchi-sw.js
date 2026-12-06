@@ -1,4 +1,4 @@
-const CACHE='lemogotchi-v1.3.2-refinement-rc2';
+const CACHE='lemogotchi-v1.3.2-refinement-rc3';
 const game=new URL('./lemogotchi.html',self.location.href).href;
 const assets=['lemogotchi.html','lemogotchi.webmanifest','lemogotchi-icon-192.png','lemogotchi-icon-512.png','lemogotchi-apple-180.png','lemogotchi-touch-v117.png'].map(x=>new URL(x,self.location.href).href);
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(assets.map(url=>new Request(url,{cache:'reload'})))).then(()=>self.skipWaiting())));
