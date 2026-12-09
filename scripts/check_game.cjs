@@ -144,3 +144,14 @@ const rest=vm.createContext({assert,Date});
 vm.runInContext(`let s={stage:1,milestones:[0,0],stats:{energy:50},location:0},msg,game=null,cityRound=null,careEnd,careKind,rewardAt,needUntil;let act=()=>{};const tick=()=>{},sleeping=()=>!!s.sleep,careLeft=()=>0,save=()=>{},render=()=>{};`+section('const awakeAct=act;','const nestedShop=')+`
 act('rest');assert.equal(s.milestones[1],1);assert(s.sleep);act('rest');assert.equal(s.milestones[1],1);assert(!s.sleep);`,rest);
 console.log('PASS: baby rest counts once per sleep start, not wake');
+
+// Release gate: every precached asset must exist, including runtime modules.
+const offlineAssets=worker.match(/const assets=\[(.*?)\]\.map/s);
+assert(offlineAssets,'Offline asset list missing');
+const cachedPaths=[...offlineAssets[1].matchAll(/'([^']+)'/g)].map(m=>m[1]);
+assert.equal(new Set(cachedPaths).size,cachedPaths.length);
+for(const path of cachedPaths) assert(fs.statSync(path).isFile() && fs.statSync(path).size>0,`Missing offline asset: ${path}`);
+for(const path of ['lemogotchi.html','lemogotchi-rc11.css','lemogotchi-save.js','lemogotchi-shop.js','lemogotchi.webmanifest']) assert(cachedPaths.includes(path),`Not precached: ${path}`);
+const manifest=JSON.parse(fs.readFileSync('lemogotchi.webmanifest','utf8'));
+for(const icon of manifest.icons) assert(cachedPaths.includes(icon.src.replace(/^\.\//,'')),`Manifest icon not precached: ${icon.src}`);
+console.log('PASS: offline asset inventory (static check, not offline browser verification)');
