@@ -27,3 +27,13 @@ Phase 4 must verify historical save compatibility and actual browser upgrade/rec
 - Service worker updates wait for existing controlled windows to close rather than forcing activation. This does not make a multi-file GitHub upload atomic; upload all files before testing.
 - Automated fixtures cover all seven stages, representative assets, career counters, generation history, migration, missing/damaged primary and failed writes. Fixtures are synthetic, not actual historical player exports.
 - Release gate: run GitHub checks; test actual historical exports on a separate origin/profile; test installed iOS and Android, offline reopening, update with multiple windows, and rollback using an exported backup. Do not clear production browser storage. No guarantee against browser eviction, device loss or simultaneous cross-tab races. Existing save caps and unknown item handling require historical fixture review. Normal-play completion remains a separate gate.
+
+## RC23 balance audit (Phase 5, first candidate)
+
+- Retain existing age thresholds (5 minutes, 1, 3, 6, 9 and 14 days), evolution targets, starter rewards, baby prices, care rates, activity rewards, item prices and save schema pending playtest evidence.
+- Earlier chapter games are available during Boxer stage as well as Adult; mystery deliveries remain gated until Rebel. This avoids temporarily losing access to comedy, music and the delivery secret while boxing.
+- Baby sleep starts now count toward care milestones, like other care actions. Waking does not count.
+- Bonding gives 10 friendship instead of 5 for the same 5 energy and existing cooldown. Eight companions require 80 successful bonds from zero instead of 160; existing friendship is unchanged.
+- Catalog purchase cost: baby upgrades 285 LC, sneakers 4,000, hats 2,100, furniture 11,300, handhelds 7,700, pets 10,150, city 5,000: total 40,535 LC before consumables. No price reductions in this candidate.
+- Completion route review: school humour/jokes, studio creativity, gym/boxing strength, arena wins and streak, three mystery deliveries, adult exploration and followers unlock secret gear, city activities, fishing/creek/interviews, all location visits, all purchases and all friendships. Retirement requires 100% and starts a fresh generation with hall history. This is a source-level route review, not a completed playthrough.
+- Outstanding: real-time economy and fight difficulty playtests, full normal-play completion and retirement, historical saves, offline/rollback and mobile verification. Browser smoke test attempted locally but navigation blocked by environment; run CI before approval. No claim that Phase 5 is fully verified.
