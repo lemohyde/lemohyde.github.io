@@ -1,0 +1,13 @@
+const fs=require('node:fs'), vm=require('node:vm'), assert=require('node:assert/strict'), crypto=require('node:crypto');
+const html=fs.readFileSync('lemogotchi.html','utf8');
+const scripts=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]);
+for(const script of scripts) assert(html.includes('sha256-'+crypto.createHash('sha256').update(script).digest('base64')),'CSP hash mismatch');
+const source=scripts[1];
+const state=source.slice(0,source.indexOf('const places='));
+const decode=source.slice(source.indexOf('function decode('),source.indexOf('function backupKey('));
+const context=vm.createContext({assert});
+vm.runInContext(state+'\nconst MAX_SAVE=262144;\n'+decode+`\nassert(valid(fresh())); assert.equal(fresh().coins,100); assert.equal(fresh().stage,0); assert.equal(names.length,6); assert(!valid({...fresh(),coins:-1})); assert(!valid({...fresh(),stage:7})); assert(!valid({...fresh(),stats:{}})); assert(decode(JSON.stringify(fresh()))); assert.equal(decode('{'),null); assert.equal(decode('x'.repeat(MAX_SAVE+1)),null);`,context);
+const worker=fs.readFileSync('lemogotchi-sw.js','utf8');
+const build=html.match(/Build: (v[^<]+)/)[1].toLowerCase().replaceAll(' ','-');
+assert(worker.includes('lemogotchi-'+build), 'Cache and display version mismatch');
+console.log('PASS: CSP, initial state, save validation, malformed/oversize save rejection, version consistency');
