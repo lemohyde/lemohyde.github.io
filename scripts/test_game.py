@@ -14,7 +14,7 @@ with sync_playwright() as p:
     page.on('pageerror',lambda e:errors.append(str(e)))
     page.goto(url); page.wait_for_function("!document.getElementById('startupFallback')")
     background=page.evaluate("getComputedStyle(document.body).backgroundImage")
-assert background == 'radial-gradient(at 50% 0%, rgb(40, 102, 75), rgb(18, 60, 45) 65%)', background
+    assert background == 'radial-gradient(at 50% 0%, rgb(40, 102, 75), rgb(18, 60, 45) 65%)', background
     assert page.evaluate("Array.from(document.styleSheets).some(s => s.href && s.href.endsWith('/lemogotchi-rc11.css') && s.cssRules.length > 0)")
     assert page.evaluate('s.stage===0 && s.coins===100 && names.length===6')
     assert page.evaluate('valid(fresh()) && !valid({...fresh(),coins:-1}) && !valid({...fresh(),stage:7})')
