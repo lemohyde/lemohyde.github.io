@@ -40,3 +40,15 @@ Phase 4 must verify historical save compatibility and actual browser upgrade/rec
 
 ## RC24 conservative polish (Phase 6)
 Added accessible names to evolution and completion progress, music volume and test stage controls; added visible keyboard focus for summaries and form controls. No gameplay, save, shop, artwork or layout restructuring. Real-device visual review remains a release gate.
+
+## RC25 — final verification package (runtime remains RC24)
+Baseline reconstructed from the uploaded RC22 branch plus RC23 and RC24 packages; latest remote commit not independently checked. No runtime files changed, including cache version, to avoid an unnecessary update for players. Added static offline asset inventory assertions. Local site and Node checks passed; browser launch with system Chromium succeeded but navigation was blocked by environment policy. CI must run the unchanged browser smoke tests.
+
+### Release sign-off (all pending unless explicitly recorded)
+- [ ] Latest complete foundation-testing commit passes all CI jobs.
+- [ ] Retain current production commit and export representative historical saves; use copies on a separate origin/profile. Compare stage, coins, stats, equipment, inventory, achievements, careers and generation history before/after upgrade and reopening.
+- [ ] On iPhone Safari and installed home-screen game, and Android Chrome and installed game: test care, shop, activities, navigation, reload and persistence; record device/OS and results.
+- [ ] On each installed device, load online, close, disable network, reopen, perform care and save, close/reopen and verify state; reconnect and verify state again.
+- [ ] On a disposable test origin, upgrade from prior build with a saved game and two open windows; close old windows, reopen, check version and assets, then verify save. Test rollback to retained build using copied data; compare progress. Never clear production storage.
+- [ ] Complete a legitimate playthrough through all seven stages, all completion categories and retirement; record route and any unreachable requirements. Synthetic 100% is not proof of reachability. Record economy and difficulty issues rather than change values without evidence.
+- [ ] Resolve any reproducible release-blocking defects and rerun relevant checks before merging. No public release approval until all gates pass.
