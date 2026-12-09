@@ -13,6 +13,8 @@ with sync_playwright() as p:
     errors=[]
     page.on('pageerror',lambda e:errors.append(str(e)))
     page.goto(url); page.wait_for_function("!document.getElementById('startupFallback')")
+    assert page.evaluate("getComputedStyle(document.body).backgroundColor === 'rgb(18, 60, 45)'")
+    assert page.evaluate("Array.from(document.styleSheets).some(s => s.href && s.href.endsWith('/lemogotchi-rc11.css') && s.cssRules.length > 0)")
     assert page.evaluate('s.stage===0 && s.coins===100 && names.length===6')
     assert page.evaluate('valid(fresh()) && !valid({...fresh(),coins:-1}) && !valid({...fresh(),stage:7})')
     assert page.evaluate('completion()<100 && stages.length===7 && places.length===15')
