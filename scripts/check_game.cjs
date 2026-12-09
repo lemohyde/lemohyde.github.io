@@ -137,8 +137,8 @@ assert.equal(chapterGames(1,2).length,0);assert.equal(chapterGames(3,0).length,0
 `,balance);
 console.log('PASS: chapter activity availability through boxing and adulthood');
 const bond=vm.createContext({assert,Date});
-vm.runInContext(`let s={companion:'dre',pets:{dre:0},stats:{energy:100,happiness:0}},msg,bounce;const button={};const $=()=>button;const tone=()=>{},save=()=>{},render=()=>{};`+section("$('petBond').onclick=()=>{let id=s.companion;",'function drawPet(')+`
-for(let i=0;i<10;i++)button.onclick();assert.equal(s.pets.dre,100);assert.equal(s.stats.energy,50);button.onclick();assert.equal(s.stats.energy,50);s.pets.dre=95;button.onclick();assert.equal(s.pets.dre,100);`,bond);
+vm.runInContext(`let s={companion:'dre',pets:{dre:0},stats:{energy:100,happiness:0}},msg,bounce;const button={};const $=()=>button;const tone=()=>{},save=()=>{},render=()=>{};`+section('const babyCare=','const babyItems=')+section('function activityEnergyCost(', '}')+'}'+section("$('petBond').onclick=()=>{let id=s.companion;",'function drawPet(')+`
+for(let i=0;i<10;i++)button.onclick();assert.equal(s.pets.dre,100);assert.equal(s.stats.energy,50);button.onclick();assert.equal(s.stats.energy,50);s.pets.dre=95;button.onclick();assert.equal(s.pets.dre,100);s.home={blanket:true};s.pets.dre=0;s.stats.energy=100;for(let i=0;i<10;i++)button.onclick();assert.equal(s.pets.dre,100);assert.equal(s.stats.energy,75);`,bond);
 console.log('PASS: friendship gain, cap and energy cost');
 const rest=vm.createContext({assert,Date});
 vm.runInContext(`let s={stage:1,milestones:[0,0],stats:{energy:50},location:0},msg,game=null,cityRound=null,careEnd,careKind,rewardAt,needUntil;let act=()=>{};const tick=()=>{},sleeping=()=>!!s.sleep,careLeft=()=>0,save=()=>{},render=()=>{};`+section('const awakeAct=act;','const nestedShop=')+`
