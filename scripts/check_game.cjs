@@ -106,3 +106,24 @@ const home={bed:'old',wall:'painting'},f=['new','New',10,'bed'];
 assert.equal(nextFurnitureHome(home,f,'Swap').bed,'new');assert.equal(home.bed,'old');assert.equal(nextFurnitureHome(home,f,'Remove').bed,undefined);assert.equal(nextFurnitureHome(home,f,'Install').wall,'painting');
 `,{assert});
 console.log('PASS: food consumption, equipment toggles and immutable furniture changes');
+
+// RC22: representative schema fixtures, migration and storage fault injection.
+vm.runInNewContext(section("'use strict';const KEY",'let devMode=')+section('let devMode=','let s=readSave(KEY)')+saveModule+section('const stages=','function count()')+`
+const data=new Map();let fail=null;
+const localStorage={getItem:k=>data.has(k)?data.get(k):null,setItem:(k,v)=>{if(k===fail)throw Error('simulated quota');data.set(k,String(v))}};
+const $=()=>({});function saveNotice(){};let s;
+for(let stage=0;stage<7;stage++){
+ const fixture={...fresh(),stage,coins:9876,petName:'Lemo',generation:3,hall:[{generation:2,days:30,wins:12,date:100}],bag:{apple:4},adult:{followers:1234},boxing:{wins:9},skills:{strength:4},packages:3};
+ data.clear();blocked.clear();recovered.clear();data.set(KEY,JSON.stringify(fixture));s=readSave(KEY);
+ for(const k of ['stage','coins','petName','generation','packages'])assert.equal(s[k],fixture[k]);
+ assert.equal(s.bag.apple,4);assert.equal(s.adult.followers,1234);assert.equal(s.boxing.wins,9);assert.equal(s.skills.strength,4);assert.equal(s.hall[0].wins,12);
+ assert(save());assert(checkpoint());assert.equal(readSave(KEY).coins,9876);
+}
+let legacy=upgrade({...fresh(),stage:6,bag:{white:1,capwhite:1,plant:1},shoe:'white',hat:'capwhite'});
+assert.equal(legacy.shoe,'blackrun');assert.equal(legacy.hat,'capblack');assert.equal(legacy.bag.monstera,1);
+data.clear();blocked.clear();recovered.clear();data.set(KEY+'-checkpoint',JSON.stringify({...fresh(),coins:4321}));data.set(KEY,'broken');s=readSave(KEY);assert.equal(s.coins,4321);assert(save());assert.equal(data.get(KEY+'-damaged'),'broken');
+const before=data.get(KEY);s.coins++;fail=KEY;assert(!save());assert.equal(data.get(KEY),before);fail=null;assert(save());
+data.delete(KEY);s=readSave(KEY);assert(s);assert(save());
+data.clear();blocked.clear();recovered.clear();data.set(KEY,'broken');assert.equal(readSave(KEY),null);s=fresh();assert(!save());assert.equal(data.get(KEY),'broken');
+`,{assert,console});
+console.log('PASS: seven stage fixtures, legacy equipment migration, checkpoint recovery, missing primary and write failure protection');
