@@ -127,3 +127,20 @@ data.delete(KEY);s=readSave(KEY);assert(s);assert(save());
 data.clear();blocked.clear();recovered.clear();data.set(KEY,'broken');assert.equal(readSave(KEY),null);s=fresh();assert(!save());assert.equal(data.get(KEY),'broken');
 `,{assert,console});
 console.log('PASS: seven stage fixtures, legacy equipment migration, checkpoint recovery, missing primary and write failure protection');
+
+// RC23: earlier chapter activities remain available during boxing and adulthood.
+const balance=vm.createContext({assert});
+vm.runInContext(section('const gamesByPlace=','let game=')+section('function chapterGames(','function renderGames(')+`
+for(let stage=2;stage<=6;stage++) assert(chapterGames(stage,2).some(a=>a[0]==='joke'));
+for(let stage=4;stage<=6;stage++) assert(chapterGames(stage,0).some(a=>a[0]==='package'));
+assert.equal(chapterGames(1,2).length,0);assert.equal(chapterGames(3,0).length,0);
+`,balance);
+console.log('PASS: chapter activity availability through boxing and adulthood');
+const bond=vm.createContext({assert,Date});
+vm.runInContext(`let s={companion:'dre',pets:{dre:0},stats:{energy:100,happiness:0}},msg,bounce;const button={};const $=()=>button;const tone=()=>{},save=()=>{},render=()=>{};`+section("$('petBond').onclick=()=>{let id=s.companion;",'function drawPet(')+`
+for(let i=0;i<10;i++)button.onclick();assert.equal(s.pets.dre,100);assert.equal(s.stats.energy,50);button.onclick();assert.equal(s.stats.energy,50);s.pets.dre=95;button.onclick();assert.equal(s.pets.dre,100);`,bond);
+console.log('PASS: friendship gain, cap and energy cost');
+const rest=vm.createContext({assert,Date});
+vm.runInContext(`let s={stage:1,milestones:[0,0],stats:{energy:50},location:0},msg,game=null,cityRound=null,careEnd,careKind,rewardAt,needUntil;let act=()=>{};const tick=()=>{},sleeping=()=>!!s.sleep,careLeft=()=>0,save=()=>{},render=()=>{};`+section('const awakeAct=act;','const nestedShop=')+`
+act('rest');assert.equal(s.milestones[1],1);assert(s.sleep);act('rest');assert.equal(s.milestones[1],1);assert(!s.sleep);`,rest);
+console.log('PASS: baby rest counts once per sleep start, not wake');
