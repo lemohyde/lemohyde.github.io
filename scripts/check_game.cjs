@@ -20,10 +20,14 @@ console.log('PASS: CSP, initial state, save validation, malformed/oversize save 
 // Phase 2: exercise actual progression and collection rules in isolation.
 // Synthetic state checks are not evidence of normal-play reachability.
 function section(start,end){const a=source.indexOf(start),b=source.indexOf(end,a);assert(a>=0&&b>a,`Missing rule boundary: ${start}`);return source.slice(a,b);}
+const shopModule=fs.readFileSync('lemogotchi-shop.js','utf8');
+assert(html.includes('<script src="lemogotchi-shop.js"></script>'));
+assert(html.indexOf('<script src="lemogotchi-shop.js"></script>') < html.indexOf(source));
+assert(worker.includes("'lemogotchi-shop.js'"));
 const audit=vm.createContext({assert,console});
 vm.runInContext(section("'use strict';const KEY",'let devMode=')+
 section('const stages=','function count()')+
-section('function shopStock()','function mysteryRows(')+
+shopModule+section('function shopStock()','function mysteryRows(')+
 section('function adultData()','const priorRender=')+
 section('function goals()','const render8=')+
 section('const belts=',';')+';\n'+`
