@@ -27,3 +27,24 @@ function commitPetAdoption(s,state,a){
   s.companion=id;
   return true;
 }
+
+// Inventory mutations; UI, cooldowns and persistence remain with the caller.
+function consumeOwnedFood(s,f,now){
+  const id=f[0];
+  if(!s.bag[id]||s.stage<1||(id==='coffee'&&s.stage<3))return false;
+  for(const [k,v] of Object.entries(f[3]))s.stats[k]=Math.min(100,s.stats[k]+v);
+  if(!--s.bag[id])delete s.bag[id];
+  s.buff={id,until:now+f[5]*60000};
+  return true;
+}
+function toggleOwnedEquipment(s,id,shoes,hats){
+  if(!s.bag[id])return false;
+  const k=shoes.some(a=>a[0]===id)?'shoe':hats.some(a=>a[0]===id)?'hat':'hand';
+  s[k]=s[k]===id?null:id;
+  return !!s[k];
+}
+function nextFurnitureHome(before,f,action){
+  const home={...before};
+  if(action==='Remove')delete home[f[3]];else home[f[3]]=f[0];
+  return home;
+}
