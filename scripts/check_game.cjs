@@ -11,3 +11,33 @@ const worker=fs.readFileSync('lemogotchi-sw.js','utf8');
 const build=html.match(/Build: (v[^<]+)/)[1].toLowerCase().replaceAll(' ','-');
 assert(worker.includes('lemogotchi-'+build), 'Cache and display version mismatch');
 console.log('PASS: CSP, initial state, save validation, malformed/oversize save rejection, version consistency');
+
+// Phase 2: exercise actual progression and collection rules in isolation.
+// Synthetic state checks are not evidence of normal-play reachability.
+function section(start,end){const a=source.indexOf(start),b=source.indexOf(end,a);assert(a>=0&&b>a,`Missing rule boundary: ${start}`);return source.slice(a,b);}
+const audit=vm.createContext({assert,console});
+vm.runInContext(section("'use strict';const KEY",'let devMode=')+
+section('const stages=','function count()')+
+section('function shopStock()','function mysteryRows(')+
+section('function adultData()','const priorRender=')+
+section('function goals()','const render8=')+
+section('const belts=',';')+';\n'+`
+let s=upgrade(fresh());
+assert(completion()>0 && completion()<100);
+assert.equal(JSON.stringify(hours),JSON.stringify([5/60,24,72,144,216,336]));
+assert.equal(JSON.stringify(targets),JSON.stringify([5,5,5,3,5,3]));
+const catalog=[...foods,...shoes,...hats,...gear,...furniture,...babyItems];
+assert.equal(new Set(catalog.map(a=>a[0])).size,catalog.length);
+s.stage=1;s.location=3;
+assert.deepEqual(shopStock().map(a=>a[0]),babyFoods.map(a=>a[0]));
+s.location=6;assert.deepEqual(shopStock().map(a=>a[0]),babyItems.map(a=>a[0]));
+s.stage=6;s.location=6;assert(!shopStock().some(a=>a[0]==='smoko'));
+s.adult={followers:1000};assert(shopStock().some(a=>a[0]==='smoko'));
+s=upgrade({...fresh(),stage:6,cityOwned:true,visited:places.map((_,i)=>i),bag:Object.fromEntries([...shoes,...hats,...gear,...furniture,...babyItems].map(a=>[a[0],1])),pets:Object.fromEntries(pets.map(a=>[a[0],100])),skills:{humour:5,creativity:10,strength:5},boxing:{wins:100},packages:3,adult:{followers:2000,creek:10,fish:5,interview:5,jokes:25,bestStreak:5,street:3,backpackers:3,explore:10}});
+assert.equal(completion(),100);
+for(const [label,actual,target] of goals().slice(0,-1)) assert(actual>=target,label);
+for(const id of [...shoes,...hats,...gear,...furniture,...babyItems].map(a=>a[0])){delete s.bag[id];assert(completion()<100,id);s.bag[id]=1;}
+for(const id of pets.map(a=>a[0])){s.pets[id]=99;assert(completion()<100,id);s.pets[id]=100;}
+s=upgrade(JSON.parse(JSON.stringify(s)));assert.equal(completion(),100);
+console.log('PASS: progression constants, catalog uniqueness, shop gates, synthetic completion and collection requirements, save roundtrip');
+`,audit);
