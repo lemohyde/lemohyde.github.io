@@ -4,11 +4,16 @@ const scripts=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]);
 for(const script of scripts) assert(html.includes('sha256-'+crypto.createHash('sha256').update(script).digest('base64')),'CSP hash mismatch');
 const source=scripts[1];
 const state=source.slice(0,source.indexOf('const places='));
-const decode=source.slice(source.indexOf('function decode('),source.indexOf('function backupKey('));
+const saveModule=fs.readFileSync('lemogotchi-save.js','utf8');
+const decode=saveModule.slice(saveModule.indexOf('function decode('),saveModule.indexOf('function backupKey('));
+assert(html.indexOf('<script src="lemogotchi-save.js"></script>') < html.indexOf(source));
+assert(html.includes('<script src="lemogotchi-save.js"></script>'));
+assert(html.includes("script-src 'self'"));
 const context=vm.createContext({assert});
 vm.runInContext(state+'\nconst MAX_SAVE=262144;\n'+decode+`\nassert(valid(fresh())); assert.equal(fresh().coins,100); assert.equal(fresh().stage,0); assert.equal(names.length,6); assert(!valid({...fresh(),coins:-1})); assert(!valid({...fresh(),stage:7})); assert(!valid({...fresh(),stats:{}})); assert(decode(JSON.stringify(fresh()))); assert.equal(decode('{'),null); assert.equal(decode('x'.repeat(MAX_SAVE+1)),null);`,context);
 const worker=fs.readFileSync('lemogotchi-sw.js','utf8');
 const build=html.match(/Build: (v[^<]+)/)[1].toLowerCase().replaceAll(' ','-');
+assert(worker.includes("'lemogotchi-save.js'"));
 assert(worker.includes('lemogotchi-'+build), 'Cache and display version mismatch');
 console.log('PASS: CSP, initial state, save validation, malformed/oversize save rejection, version consistency');
 
@@ -45,7 +50,7 @@ console.log('PASS: progression constants, catalog uniqueness, shop gates, synthe
 // RC16: exercise actual storage adapter and recovery with isolated in-memory storage.
 const storageAudit=vm.createContext({assert,console});
 vm.runInContext(section("'use strict';const KEY",'let devMode=')+
-section('let devMode=','let s=readSave(KEY)')+
+section('let devMode=','let s=readSave(KEY)')+saveModule+
 section('const stages=','function count()')+`
 const data=new Map(); const localStorage={getItem:k=>data.has(k)?data.get(k):null,setItem:(k,v)=>data.set(k,String(v))};
 const raw=JSON.stringify(fresh());
@@ -59,5 +64,14 @@ assert.equal(localStorage.getItem(KEY+'-damaged'),'broken'); assert(recovered.ha
 assert.equal(readSave(TEST_KEY),null); assert.equal(backups(TEST_KEY).length,0);
 localStorage.setItem(TEST_KEY,'broken'); assert.equal(readSave(TEST_KEY),null); assert(blocked.has(TEST_KEY));
 const denied=createSaveStorage(()=>{throw Error('denied')}); assert.throws(()=>denied.getItem(KEY));
-console.log('PASS: storage adapter, rolling backups, recovery, developer isolation and denied storage');
+// Exercise extracted persistence functions with the same state and UI contract.
+let s=upgrade(fresh()); const ui={}; const $=id=>ui[id]??=( {textContent:''} );
+function saveNotice(t){$('notice').textContent=t;$('saveStatus').textContent=t;}
+s.coins=123; assert(save()); assert.equal(decode(localStorage.getItem(KEY)).coins,123);
+assert(checkpoint()); assert.equal(decode(localStorage.getItem(KEY+'-checkpoint')).coins,123);
+s.coins=124; assert(save()); assert.equal(decode(backups(KEY)[0]).coins,123);
+localStorage.setItem(KEY,JSON.stringify({...fresh(),coins:999}));
+assert.equal(save(),false); assert.equal(decode(localStorage.getItem(KEY)).coins,999);
+assert.equal(checkpoint(),false);
+console.log('PASS: storage adapter, rolling backups, recovery, developer isolation, denied storage, save/checkpoint and concurrent-write protection');
 `,storageAudit);
