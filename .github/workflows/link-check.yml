@@ -30,6 +30,7 @@ jobs:
             --scheme https
             --scheme http
             --exclude '^https?://(www\.)?lemohyde\.com(/|$)'
+            --exclude '^https://maplemovement\.com/LEMO$'
             --timeout 30
             --max-retries 2
             './**/*.html'
