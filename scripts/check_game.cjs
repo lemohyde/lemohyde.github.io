@@ -41,3 +41,23 @@ for(const id of pets.map(a=>a[0])){s.pets[id]=99;assert(completion()<100,id);s.p
 s=upgrade(JSON.parse(JSON.stringify(s)));assert.equal(completion(),100);
 console.log('PASS: progression constants, catalog uniqueness, shop gates, synthetic completion and collection requirements, save roundtrip');
 `,audit);
+
+// RC16: exercise actual storage adapter and recovery with isolated in-memory storage.
+const storageAudit=vm.createContext({assert,console});
+vm.runInContext(section("'use strict';const KEY",'let devMode=')+
+section('let devMode=','let s=readSave(KEY)')+
+section('const stages=','function count()')+`
+const data=new Map(); const localStorage={getItem:k=>data.has(k)?data.get(k):null,setItem:(k,v)=>data.set(k,String(v))};
+const raw=JSON.stringify(fresh());
+assert.equal(readSave(KEY),null); assert.equal(observed.get(KEY),null);
+localStorage.setItem(KEY,raw); assert.equal(readSave(KEY).coins,100);
+for(let i=1;i<=4;i++) remember(KEY,JSON.stringify({...fresh(),coins:i}));
+assert.deepEqual(backups(KEY).map(v=>decode(v).coins),[4,3,2]);
+remember(KEY,backups(KEY)[0]); assert.equal(backups(KEY).length,3);
+localStorage.setItem(KEY,'broken'); assert.equal(readSave(KEY).coins,4);
+assert.equal(localStorage.getItem(KEY+'-damaged'),'broken'); assert(recovered.has(KEY));
+assert.equal(readSave(TEST_KEY),null); assert.equal(backups(TEST_KEY).length,0);
+localStorage.setItem(TEST_KEY,'broken'); assert.equal(readSave(TEST_KEY),null); assert(blocked.has(TEST_KEY));
+const denied=createSaveStorage(()=>{throw Error('denied')}); assert.throws(()=>denied.getItem(KEY));
+console.log('PASS: storage adapter, rolling backups, recovery, developer isolation and denied storage');
+`,storageAudit);
