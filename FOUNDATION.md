@@ -20,3 +20,10 @@ RC20 still has layered render wrappers (including chapterRender, cityRender, hom
 
 ## Remaining risks / release gates
 Phase 4 must verify historical save compatibility and actual browser upgrade/recovery behaviour. Full normal-play completion, offline update and rollback, visual/device equivalence and balancing remain outstanding. Passing smoke tests alone does not certify the release. Keep the public branch unchanged until release gates pass. No new gameplay features are planned.
+
+## RC22 — save protection verification
+- Keep the existing storage key and version-1 schema. Primary save takes precedence; rolling backups and then checkpoint are fallback sources. A damaged primary must be preserved before recovery; storage errors stop writes.
+- Legacy shoe and hat IDs now migrate equipped selections as well as ownership. Existing catalog caps and sanitisation remain unchanged.
+- Service worker updates wait for existing controlled windows to close rather than forcing activation. This does not make a multi-file GitHub upload atomic; upload all files before testing.
+- Automated fixtures cover all seven stages, representative assets, career counters, generation history, migration, missing/damaged primary and failed writes. Fixtures are synthetic, not actual historical player exports.
+- Release gate: run GitHub checks; test actual historical exports on a separate origin/profile; test installed iOS and Android, offline reopening, update with multiple windows, and rollback using an exported backup. Do not clear production browser storage. No guarantee against browser eviction, device loss or simultaneous cross-tab races. Existing save caps and unknown item handling require historical fixture review. Normal-play completion remains a separate gate.
