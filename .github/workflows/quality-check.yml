@@ -9,3 +9,11 @@ jobs:
       - uses: actions/checkout@v4
       - name: Check local links, assets, scripts and SEO metadata
         run: python3 scripts/check_site.py
+      - name: Check Lemogotchi state and release invariants
+        run: node scripts/check_game.cjs
+      - name: Install browser test dependencies
+        run: |
+          python3 -m pip install playwright
+          python3 -m playwright install --with-deps chromium
+      - name: Run Lemogotchi browser regression smoke tests
+        run: python3 scripts/test_game.py
