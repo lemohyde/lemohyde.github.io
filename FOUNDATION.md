@@ -37,3 +37,6 @@ Phase 4 must verify historical save compatibility and actual browser upgrade/rec
 - Catalog purchase cost: baby upgrades 285 LC, sneakers 4,000, hats 2,100, furniture 11,300, handhelds 7,700, pets 10,150, city 5,000: total 40,535 LC before consumables. No price reductions in this candidate.
 - Completion route review: school humour/jokes, studio creativity, gym/boxing strength, arena wins and streak, three mystery deliveries, adult exploration and followers unlock secret gear, city activities, fishing/creek/interviews, all location visits, all purchases and all friendships. Retirement requires 100% and starts a fresh generation with hall history. This is a source-level route review, not a completed playthrough.
 - Outstanding: real-time economy and fight difficulty playtests, full normal-play completion and retirement, historical saves, offline/rollback and mobile verification. Browser smoke test attempted locally but navigation blocked by environment; run CI before approval. No claim that Phase 5 is fully verified.
+
+## RC24 conservative polish (Phase 6)
+Added accessible names to evolution and completion progress, music volume and test stage controls; added visible keyboard focus for summaries and form controls. No gameplay, save, shop, artwork or layout restructuring. Real-device visual review remains a release gate.
