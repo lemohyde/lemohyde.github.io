@@ -92,3 +92,17 @@ s.location=7;s.coins=20;assert(commitPetAdoption(s,s,pet));assert.equal(s.coins,
 s.coins=20;before=unchanged();assert(!commitPetAdoption(s,s,pet));assert.equal(unchanged(),before);
 `,{assert});
 console.log('PASS: purchase and adoption commits, repeat food, duplicate ownership, stale state and rejected transactions');
+
+vm.runInNewContext(shopModule+`
+let s={stage:1,bag:{apple:2,coffee:1,shoe1:1,hat1:1,gear1:1},stats:{fullness:90},shoe:null,hat:null,hand:null};
+const apple=['apple','Apple',8,{fullness:25},'',2];
+assert(consumeOwnedFood(s,apple,1000));assert.equal(s.stats.fullness,100);assert.equal(s.bag.apple,1);assert.equal(s.buff.until,121000);
+assert(consumeOwnedFood(s,apple,2000));assert(!Object.hasOwn(s.bag,'apple'));
+let before=JSON.stringify(s);assert(!consumeOwnedFood(s,apple,3000));assert(!consumeOwnedFood(s,['coffee','Coffee',1,{},'',1],3000));assert.equal(JSON.stringify(s),before);
+assert(toggleOwnedEquipment(s,'shoe1',[['shoe1']],[]));assert.equal(s.shoe,'shoe1');assert(!toggleOwnedEquipment(s,'shoe1',[['shoe1']],[]));assert.equal(s.shoe,null);
+assert(toggleOwnedEquipment(s,'hat1',[],[['hat1']]));assert.equal(s.hat,'hat1');assert(toggleOwnedEquipment(s,'gear1',[],[]));assert.equal(s.hand,'gear1');
+before=JSON.stringify(s);assert(!toggleOwnedEquipment(s,'missing',[],[]));assert.equal(JSON.stringify(s),before);
+const home={bed:'old',wall:'painting'},f=['new','New',10,'bed'];
+assert.equal(nextFurnitureHome(home,f,'Swap').bed,'new');assert.equal(home.bed,'old');assert.equal(nextFurnitureHome(home,f,'Remove').bed,undefined);assert.equal(nextFurnitureHome(home,f,'Install').wall,'painting');
+`,{assert});
+console.log('PASS: food consumption, equipment toggles and immutable furniture changes');
