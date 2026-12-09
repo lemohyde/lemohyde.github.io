@@ -79,3 +79,16 @@ assert.equal(save(),false); assert.equal(decode(localStorage.getItem(KEY)).coins
 assert.equal(checkpoint(),false);
 console.log('PASS: storage adapter, rolling backups, recovery, developer isolation, denied storage, save/checkpoint and concurrent-write protection');
 `,storageAudit);
+vm.runInNewContext(shopModule+`
+const item=['test','Test',10], pet=['pet','Pet','',20];
+let s={coins:30,location:4,stage:3,bag:{},pets:{}};
+assert(commitShopPurchase(s,s,4,item,[item]));assert.equal(s.coins,20);assert.equal(s.bag.test,1);
+const unchanged=()=>JSON.stringify(s);
+let before=unchanged();assert(!commitShopPurchase(s,s,4,item,[item]));assert.equal(unchanged(),before);
+s.location=3;assert(commitShopPurchase(s,s,3,item,[item]));assert.equal(s.bag.test,2);assert.equal(s.coins,10);
+before=unchanged();assert(!commitShopPurchase(s,{},3,item,[item]));assert(!commitShopPurchase(s,s,4,item,[item]));assert(!commitShopPurchase(s,s,3,item,[]));assert.equal(unchanged(),before);
+s.coins=0;before=unchanged();assert(!commitShopPurchase(s,s,3,item,[item]));assert.equal(unchanged(),before);
+s.location=7;s.coins=20;assert(commitPetAdoption(s,s,pet));assert.equal(s.coins,0);assert.equal(s.pets.pet,0);assert.equal(s.companion,'pet');
+s.coins=20;before=unchanged();assert(!commitPetAdoption(s,s,pet));assert.equal(unchanged(),before);
+`,{assert});
+console.log('PASS: purchase and adoption commits, repeat food, duplicate ownership, stale state and rejected transactions');
