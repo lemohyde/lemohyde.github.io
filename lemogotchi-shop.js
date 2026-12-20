@@ -21,7 +21,7 @@ function commitShopPurchase(s,state,loc,a,stock){
 }
 function commitPetAdoption(s,state,a){
   const [id,,,price]=a;
-  if(s!==state||s.location!==7||s.stage<3||Object.hasOwn(s.pets,id)||s.coins<price)return false;
+  if(s!==state||s.location!==7||s.stage<3||Object.prototype.hasOwnProperty.call(s.pets,id)||s.coins<price)return false;
   s.coins-=price;
   s.pets[id]=0;
   s.companion=id;
