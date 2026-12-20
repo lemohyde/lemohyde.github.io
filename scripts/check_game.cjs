@@ -155,3 +155,5 @@ for(const path of ['lemogotchi.html','lemogotchi-rc11.css','lemogotchi-save.js',
 const manifest=JSON.parse(fs.readFileSync('lemogotchi.webmanifest','utf8'));
 for(const icon of manifest.icons) assert(cachedPaths.includes(icon.src.replace(/^\.\//,'')),`Manifest icon not precached: ${icon.src}`);
 console.log('PASS: offline asset inventory (static check, not offline browser verification)');
+const daily=vm.createContext({assert});
+vm.runInContext(section('function localChapterDay()','function upgrade(')+section('const chapterDelays=','function markChapter(')+section('function markChapter(','\n') .replace(/$/, '')+'\nlet s={}; function save(){}; for(let i=0;i<8;i++)markChapter("joke"); assert.equal(chapterRemaining("joke"),0); assert.equal(markChapter("joke"),false); assert.equal(chapterRemaining("song"),8); s.chapterDaily.day="old"; assert.equal(chapterRemaining("joke"),8);',daily);
