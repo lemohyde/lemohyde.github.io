@@ -1,6 +1,48 @@
 // Add new posts at the top. Use the exact Instagram post URL and thumbnail path.
 window.contentPosts = [
   {
+    "category": "Conversations",
+    "title": "Christmas at Cairns Central",
+    "url": "https://www.instagram.com/reel/DhT3dqCvQ32/",
+    "image": "conversation-1.jpg"
+  },
+  {
+    "category": "Conversations",
+    "title": "Conversation with a police officer",
+    "url": "https://www.instagram.com/reel/DgmSottvQmr/",
+    "image": "conversation-2.jpg"
+  },
+  {
+    "category": "Conversations",
+    "title": "Street interview",
+    "url": "https://www.instagram.com/reel/Dgcdul3iIx8/",
+    "image": "conversation-3.jpg"
+  },
+  {
+    "category": "Conversations",
+    "title": "Outside Cairns Central",
+    "url": "https://www.instagram.com/reel/Defl3qBT746/",
+    "image": "conversation-4.jpg"
+  },
+  {
+    "category": "Conversations",
+    "title": "Inside Cairns Central",
+    "url": "https://www.instagram.com/reel/Dd5JBKvTnmL/",
+    "image": "conversation-5.jpg"
+  },
+  {
+    "category": "Conversations",
+    "title": "Street conversation",
+    "url": "https://www.instagram.com/reel/Ddn3ufRR8Cu/",
+    "image": "conversation-6.jpg"
+  },
+  {
+    "category": "Conversations",
+    "title": "Conversation at McDonald’s",
+    "url": "https://www.instagram.com/reel/Ddh8p6bT2Zo/",
+    "image": "conversation-7.jpg"
+  },
+  {
     "category": "Sport",
     "title": "Lemo Hyde vs Cam Martin (SparBQ)",
     "url": "https://www.instagram.com/p/DZWHkctkkcv/",
